@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Almaktoum Boutique</title>
 <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 html{overflow-x:clip}
-body{overflow-x:clip;background:#f6f3ea;padding-bottom:84px;color:#16213f}
+body{overflow-x:clip;background:#f6f3ea;padding-bottom:calc(84px + env(safe-area-inset-bottom));color:#16213f}
 img{display:block} button{font-family:inherit}
 .conteneur{max-width:520px;margin:0 auto}
 .barre{background:#000f3a;border-bottom:3px solid #d4af37;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;width:100% !important;z-index:200 !important}
@@ -21,7 +21,7 @@ header{padding:6px 10px 6px;text-align:center}
 .accroche{font-family:Arial,sans-serif;font-size:12px;font-weight:400;color:#c9cfe6;text-align:center;margin-top:4px}
 .accroche .gros{display:block;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#fff}
 .accroche-pc{display:none}
-.menu-bas{position:fixed;bottom:0;left:0;right:0;background:#000f3a;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:3px solid #d4af37;z-index:200}
+.menu-bas{position:fixed;bottom:0;left:0;right:0;background:#000f3a;display:flex;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom));border-top:3px solid #d4af37;z-index:200}
 .menu-bas button{background:none;border:none;color:#fff;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;opacity:.7}
 .menu-bas button.actif{opacity:1;color:#d4af37}
 .menu-bas span{font-size:20px}
@@ -30,7 +30,7 @@ header{padding:6px 10px 6px;text-align:center}
 .recherche input{flex:1;padding:12px 14px;border:1px solid #ddd;border-radius:24px;min-width:0;background:#fff;font-size:16px}
 .recherche button{padding:12px 16px;background:#000f3a;color:#fff;border:none;border-radius:24px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .filtres{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px}
-.filtres button{padding:8px 15px;border:1px solid #d9d2b8;background:#fff;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:13px}
+.filtres button{padding:8px 15px;border:1px solid #d9d2b8;background:#fff;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:13px;text-transform:capitalize}
 .filtres button.actif{background:#0a1a4a;color:#f1d77a}
 .film{overflow:hidden;padding:4px 0 14px;white-space:nowrap}
 .film-interieur{display:inline-flex;gap:12px;animation:defile 40s linear infinite;padding-left:12px}
@@ -56,6 +56,8 @@ header{padding:6px 10px 6px;text-align:center}
 .cmd{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
 .cmd button{padding:10px 2px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:12px;color:#fff;background:#25D366}
 .cmd .snap{background:#fffc00;color:#000;border:1px solid #ddd}
+.cmd .det-b{background:#fff;color:#0a1a4a;border:1px solid #d9d2b8}
+.cmd .add{background:#0a1a4a;color:#f1d77a}
 .page{display:none} .page.afficher{display:block}
 .boite{background:#fff;padding:16px;border-radius:16px;margin:12px;box-shadow:0 3px 14px rgba(10,26,74,.08);width:auto}
 .boite h2{font-size:18px;margin-bottom:10px;color:#0a1a4a}
@@ -97,8 +99,8 @@ details.boite[open]>summary::after{content:'−'}
 .mini-btn{width:auto!important;margin:0!important;padding:6px 9px!important;font-size:12px!important;border:none;border-radius:8px!important;color:#fff;background:#0a1a4a;cursor:pointer;font-weight:bold}
 .mini-btn.bad{background:#c62828!important}
 .pied{text-align:center;padding:16px;font-size:12px;color:#888}
-#retourHaut{position:fixed;right:16px;bottom:90px;width:48px;height:48px;border-radius:50%;background:#d4af37;border:2px solid #fff;font-size:20px;cursor:pointer;z-index:60;display:none}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000f3a;color:#fff;padding:11px 18px;border-radius:24px;font-size:13px;z-index:80;display:none;max-width:90%;text-align:center}
+#retourHaut{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:#d4af37;border:2px solid #fff;font-size:20px;cursor:pointer;z-index:60;display:none}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000f3a;color:#fff;padding:11px 18px;border-radius:24px;font-size:13px;z-index:400;display:none;max-width:90%;text-align:center}
 .voir{display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7186;margin:4px 0}
 .voir input{width:auto!important;margin:0!important}
 @media (max-width:899px){
@@ -161,7 +163,6 @@ header .accroche{display:none}
 .app .icone-app svg{width:34px;height:34px}
 .app:active .icone-app{transform:scale(.92)}
 .app b{font-size:12px !important;color:#fff !important}
-.app small{color:#c9cfe6 !important;font-size:10px !important;max-width:100% !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important}
 .app.wa .icone-app{background:#25D366 !important}
 .app.insta .icone-app{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) !important}
 .app.snap .icone-app{background:#fffc00 !important;font-size:34px !important}
@@ -172,7 +173,43 @@ header .accroche{display:none}
 .app .icone-app{ width:52px !important; height:52px !important; border-radius:14px !important; font-size:28px !important; }
 .app .icone-app svg{ width:28px !important; height:28px !important; }
 .app b{ font-size:11px !important; }
-.app small{ font-size:9px !important; }
+}
+/* ===== PANIER + DÉTAIL PRODUIT ===== */
+.btn-panier{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#d4af37;border:none;border-radius:22px;padding:8px 12px;font-weight:bold;color:#000f3a;cursor:pointer;font-size:15px;z-index:210;display:flex;align-items:center;gap:5px}
+.btn-panier b{background:#000f3a;color:#f1d77a;border-radius:10px;min-width:20px;padding:1px 6px;font-size:12px;text-align:center}
+@media (min-width:900px){.btn-panier{position:static;transform:none;margin-left:8px;flex-shrink:0}}
+.voile{position:fixed;inset:0;background:rgba(0,15,58,.6);z-index:300;display:none;align-items:flex-end;justify-content:center}
+.voile.ouvert{display:flex}
+.feuille{background:#fff;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));position:relative;overscroll-behavior:contain}
+@media (min-width:900px){.voile{align-items:center}.feuille{border-radius:20px;max-width:560px}}
+body.fige{overflow:hidden}
+.fermer{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:none;background:#000f3a;color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.feuille h2{font-size:19px;color:#0a1a4a;margin:4px 40px 8px 0}
+.det-img{width:100%;max-height:300px;object-fit:cover;border-radius:14px}
+.det-nom{font-size:17px;color:#0a1a4a;margin:10px 0 2px}
+.det-info{font-size:13px;color:#4a5170;line-height:1.5;margin:3px 0}
+.qte{display:flex;align-items:center;gap:12px;margin:10px 0}
+.qte button{width:40px;height:40px;border-radius:50%;border:1px solid #d9d2b8;background:#fff;font-size:20px;cursor:pointer;color:#0a1a4a}
+.qte b{min-width:22px;text-align:center}
+.btn-or,.btn-bleu{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+.btn-or{background:#d4af37;color:#000f3a}
+.btn-bleu{background:#000f3a;color:#fff;font-size:13px;padding:11px}
+.canaux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.canaux button{padding:13px 4px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;color:#fff;font-size:14px}
+.c-wa{background:#25D366}.c-ig{background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)}.c-sn{background:#fffc00;color:#000 !important;border:1px solid #ddd !important}.c-ml{background:#4285F4}
+.lig{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.lig img{width:60px;height:60px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.lig .inf{flex:1;min-width:0;font-size:13px}
+.lig .inf small{color:#6b7186;display:block;margin-top:2px}
+.lig .qte{margin:4px 0 0;gap:8px}
+.lig .qte button{width:32px;height:32px;font-size:16px}
+.lig .tot{text-align:right;font-size:14px;color:#0a1a4a}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:bold;color:#0a1a4a;padding:12px 0 4px}
+.feuille input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px}
+@media (max-width:899px){
+.photo img{height:150px}
+.tailles button{min-width:36px;min-height:34px}
+.cmd button{padding:11px 2px}
 }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -182,7 +219,7 @@ header .accroche{display:none}
 <body>
 <div class="barre">
 <header>
-<div class="tete"><img src="log.jpg" alt="Almaktoum"><div><h1><span class="or">Almak</span><span class="bleu">toum</span><span class="sous">BOUTIQUE</span></h1></div></div>
+<div class="tete"><img src="Logo.jpg" alt="Almaktoum"><div><h1><span class="or">Almak</span><span class="bleu">toum</span><span class="sous">BOUTIQUE</span></h1></div></div>
 <p class="accroche"><span class="gros">Des pièces choisies, remises en main propre</span>Commande par WhatsApp, retrait dans un café près de chez vous</p>
 </header>
 <nav class="menu-bas">
@@ -194,6 +231,7 @@ header .accroche{display:none}
 <button data-page="gestion" id="btnGestion"><span>🔐</span>Gestionnaire</button>
 <button id="btnDeco"><span>🚪</span>Déconnexion</button>
 </nav>
+<button class="btn-panier" id="btnPanier" aria-label="Voir mon panier">🛒 <b id="nbPanier">0</b></button>
 </div>
 <div class="accroche-pc">Des pièces choisies, remises en main propre<small>Commande par WhatsApp, retrait dans un café près de chez vous</small></div>
 <div class="conteneur">
@@ -246,10 +284,12 @@ header .accroche{display:none}
 </section>
 </div>
 </div>
-<div class="pied">Almaktoum © 2026. Paiement en main propre au café.</div>
+<div class="pied">Almaktoum © 2026. Paiement en main propre au café. (version 3)</div>
 </div>
-<button id="retourHaut">⬆️</button>
+<button id="retourHaut" aria-label="Retour en haut">⬆️</button>
 <div id="toast"></div>
+<div class="voile" id="voileDetail"><div class="feuille" id="feuilleDetail"></div></div>
+<div class="voile" id="voilePanier"><div class="feuille" id="feuillePanier"></div></div>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBqpbs77HjZy_5uq8R9YAxbHW318iUL7wo",
@@ -264,32 +304,82 @@ let firebaseOK = false, auth=null, db=null;
 try{ if(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("COLLE ICI")){ firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.firestore(); firebaseOK = true; } }catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ERR="this.onerror=null;this.src='Logo.jpg'";
 function lire(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function ecrire(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let produits=lire('almaktoum_produits',null)||[{id:1,nom:"Saucony - Noir / Violet / Bleu / Rouge",cat:"chaussures",img:"img1.jpg",prix:90,ancien:135,etiquette:"NOUVEAU"},{id:2,nom:"Asics Gel-Kayano - Noir / Argent",cat:"chaussures",img:"img2.jpg",prix:95,ancien:140,etiquette:"MEILLEURE VENTE"},{id:3,nom:"Saucony - Blanc / Gris",cat:"chaussures",img:"img3.jpg",prix:90,ancien:135,etiquette:"CLASSIQUE"},{id:4,nom:"Asics - Turquoise / Rose",cat:"chaussures",img:"img4.jpg",prix:110,ancien:160,etiquette:"ÉDITION LIMITÉE"},{id:5,nom:"Saucony - Blanc / Gomme",cat:"chaussures",img:"img5.jpg",prix:85,ancien:125,etiquette:"CONFORT"},{id:6,nom:"Asics Colorée - Vue 2",cat:"chaussures",img:"img6.jpg",prix:110,ancien:160,etiquette:"ÉDITION LIMITÉE"},{id:7,nom:"Asics Colorée - Vue 3",cat:"chaussures",img:"img7.jpg",prix:110,ancien:160,etiquette:"ÉDITION LIMITÉE"},{id:8,nom:"Saucony - Noir / Gomme",cat:"chaussures",img:"img8.jpg",prix:85,ancien:125,etiquette:"CONFORT"},{id:9,nom:"Dior - Noir",cat:"chaussures",img:"img9.jpg",prix:150,ancien:220,etiquette:"LUXE"}];
 let avis=lire('almaktoum_avis',[]);
 let coord=lire('almaktoum_coord',null)||{nom:"Almaktoum",adresse:"Paris, France - Retrait au café",whatsapp:"33600000000",insta:"@almaktoum.boutique",snap:"almaktoum.boutique",mail:"contact@almaktoum.fr"};
 let demandes=lire('almaktoum_demandes',[]);
-let cat='tout',tailles={},photo='';
-function sauv(){ ecrire('almaktoum_produits',produits);ecrire('almaktoum_avis',avis);ecrire('almaktoum_coord',coord);ecrire('almaktoum_demandes',demandes); if(!firebaseOK) return; db.collection("boutique").doc("data").set({produits:produits, avis:avis, coord:coord, demandes:demandes}).catch(e=>console.log(e)); }
-async function chargerFirebase(){ if(!firebaseOK) return; try{ const doc = await db.collection("boutique").doc("data").get(); if(doc.exists){ const d = doc.data(); if(d.produits && d.produits.length) produits = d.produits; if(d.avis) avis = d.avis; if(d.coord) coord = d.coord; if(d.demandes) demandes = d.demandes; aff(); affApps(); affAvis(); affStats(); $('modNom').value=coord.nom;$('modAdresse').value=coord.adresse;$('modWhatsApp').value=coord.whatsapp;$('modInsta').value=coord.insta;$('modSnap').value=coord.snap;$('modMail').value=coord.mail; } }catch(e){} }
-function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
-function aller(p,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('afficher'));$(p).classList.add('afficher');document.querySelectorAll('.menu-bas button[data-page]').forEach(b=>b.classList.remove('actif'));if(btn)btn.classList.add('actif');window.scrollTo(0,0);if(p==='gestion')majGestion();if(p==='avis')affAvis()}
+let panier=lire('almaktoum_panier',[]);
+let cat='tout',tailles={},photo='',nomPanier='';
+function estAdmin(){return !!(firebaseOK&&auth&&auth.currentUser)}
+/* Seul le gestionnaire connecté écrit tout le document ; un visiteur n'ajoute que son avis ou sa demande (il ne peut plus écraser les produits) */
+function sauv(){ ecrire('almaktoum_produits',produits);ecrire('almaktoum_avis',avis);ecrire('almaktoum_coord',coord);ecrire('almaktoum_demandes',demandes); if(!estAdmin()) return; db.collection("boutique").doc("data").set({produits:produits, avis:avis, coord:coord, demandes:demandes}).catch(e=>console.log(e)); }
+function pousser(champ,val){ if(!firebaseOK||estAdmin()) return; db.collection("boutique").doc("data").update({[champ]:firebase.firestore.FieldValue.arrayUnion(val)}).catch(e=>console.log(e)); }
+function remplirReglages(){ $('modNom').value=coord.nom;$('modAdresse').value=coord.adresse;$('modWhatsApp').value=coord.whatsapp;$('modInsta').value=coord.insta;$('modSnap').value=coord.snap;$('modMail').value=coord.mail; }
+async function chargerFirebase(){ if(!firebaseOK) return; try{ const doc = await db.collection("boutique").doc("data").get(); if(doc.exists){ const d = doc.data(); if(d.produits && d.produits.length) produits = d.produits; if(d.avis) avis = d.avis; if(d.coord) coord = d.coord; if(d.demandes) demandes = d.demandes; aff(); affApps(); affAvis(); affStats(); if(estAdmin()) remplirReglages(); } }catch(e){} }
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2500)}
+function aller(p,btn){fermerTout();document.querySelectorAll('.page').forEach(x=>x.classList.remove('afficher'));$(p).classList.add('afficher');document.querySelectorAll('.menu-bas button[data-page]').forEach(b=>b.classList.remove('actif'));if(btn)btn.classList.add('actif');window.scrollTo(0,0);if(p==='gestion')majGestion();if(p==='avis')affAvis()}
 document.querySelectorAll('.menu-bas button[data-page]').forEach(b=>b.onclick=()=>aller(b.dataset.page,b));
 $('btnDeco').onclick=()=>{ if(firebaseOK) auth.signOut(); document.body.classList.remove('connecte');$('tableau').style.display='none';$('connexion').style.display='block'; toast('Déconnectée') };
 function majConnInfo(){ if(firebaseOK && auth.currentUser){ $('connInfo').textContent='Connectée : '+auth.currentUser.email; } else if(!firebaseOK){ $('connInfo').textContent='⚠️ Mets tes clés Firebase en haut (COLLE ICI).'; } else { $('connInfo').textContent='Connecte-toi avec le compte créé dans Firebase.'; } }
-function majGestion(){ const ok = firebaseOK ? !!auth.currentUser : false; $('connexion').style.display=ok?'none':'block'; $('tableau').style.display=ok?'block':'none'; document.body.classList.toggle('connecte',ok); if(ok){ $('compteAffiche').textContent='Connectée avec : '+auth.currentUser.email; affAdmin(); affStats(); affAvis(); } else majConnInfo(); }
-if(firebaseOK){ auth.onAuthStateChanged(()=>{ majGestion(); }); }
+function majGestion(){ const ok = estAdmin(); $('connexion').style.display=ok?'none':'block'; $('tableau').style.display=ok?'block':'none'; document.body.classList.toggle('connecte',ok); if(ok){ $('compteAffiche').textContent='Connectée avec : '+auth.currentUser.email; remplirReglages(); affAdmin(); affStats(); affAvis(); } else majConnInfo(); }
+if(firebaseOK){ auth.onAuthStateChanged(u=>{ majGestion(); if(u) chargerFirebase(); }); }
 $('btnConn').onclick=async ()=>{ const mail=$('email').value.trim().toLowerCase(); const mdp=$('mdp').value.trim(); $('erreur').textContent='';$('okMsg').textContent=''; if(!firebaseOK){ $('erreur').textContent='Mets d’abord tes clés Firebase en haut (COLLE ICI).'; return; } if(!mail||!mail.includes('@')){ $('erreur').textContent='Mets un vrai mail avec @'; return; } if(!mdp){ $('erreur').textContent='Mets ton mot de passe'; return; } try{ await auth.signInWithEmailAndPassword(mail, mdp); $('okMsg').textContent='Bienvenue 🎉'; majGestion(); toast('Bienvenue !'); }catch(e){ $('erreur').textContent='Mail ou mot de passe incorrect.'; } };
 $('voirMdp').onchange=e=>{$('mdp').type=e.target.checked?'text':'password'};
 $('btnOut2').onclick=()=>$('btnDeco').click();
-function carte(p){const rem=p.ancien>p.prix?Math.round((1-p.prix/p.ancien)*100):0;return `<div class="carte"><div class="photo"><img src="${esc(p.img)}" onerror="this.src='log.jpg'"><span class="etiquette">${esc(p.etiquette||'NOUVEAU')}</span>${rem?`<span class="remise">-${rem}%</span>`:''}</div><div class="corps"><h3>${esc(p.nom)}</h3><div class="prix">${p.prix}€ <s>${p.ancien}€</s></div><div class="tailles">${[40,41,42,43,44,45].map(t=>`<button onclick="choixT(${p.id},${t},this)">${t}</button>`).join('')}</div><div class="cmd"><button onclick="cmd(${p.id},'wa')">WhatsApp</button><button class="snap" onclick="cmd(${p.id},'snap')">Snap</button></div></div></div>`}
-function choixT(id,t,el){tailles[id]=t;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('choisi'));el.classList.add('choisi')}
-function aff(){const q=($('recherche').value||'').toLowerCase();const cats=['tout','chaussures','accessoires','vetements','sacs','montres','parfums','bijoux','beaute','cheveux','autre'];$('filtres').innerHTML=cats.map(c=>`<button class="${c===cat?'actif':''}" onclick="choixCat('${c}',this)">${c==='tout'?'Tout':c}</button>`).join('');const liste=produits.filter(p=>(cat==='tout'||p.cat===cat)&&p.nom.toLowerCase().includes(q));$('grille').innerHTML=liste.length?liste.map(carte).join(''):'<p class="petit" style="grid-column:1/-1;text-align:center;padding:20px">Aucun produit.</p>';$('grille2').innerHTML=produits.map(carte).join('');$('grilleNouveau').innerHTML=produits.filter(p=>p.etiquette==='NOUVEAU'||p.etiquette==='ÉDITION LIMITÉE').map(carte).join('');const f=produits.map(p=>`<div class="mini" onclick="cmd(${p.id},'wa')"><img src="${esc(p.img)}" onerror="this.src='log.jpg'"><b>${esc(p.nom)}</b><span>${p.prix}€</span></div>`).join('');$('film').innerHTML=f+f}
-function choixCat(c,el){cat=c;aff()}
-function cmd(id,canal){const p=produits.find(x=>x.id===id);const t=tailles[id]||p.taille||'';const msg='Bonjour, je veux : '+p.nom+' '+(t?'Taille '+t+' ':'')+'Prix '+p.prix+'€';demandes.unshift({txt:msg,date:new Date().toLocaleString('fr-FR')});sauv();if(canal==='wa')window.open('https://wa.me/'+coord.whatsapp+'?text='+encodeURIComponent(msg),'_blank');else window.open('https://snapchat.com/add/'+coord.snap,'_blank')}
+
+/* ===== TAILLES ===== */
+function listeTailles(p){if(p.cat==='chaussures')return Array.from({length:16},(_,i)=>30+i);const t=(p.taille||'').trim();if(!t)return p.cat==='chaussures'?Array.from({length:16},(_,i)=>30+i):[];const m=t.match(/^(\d+)\s*[-–]\s*(\d+)$/);if(m){const a=+m[1],b=+m[2];if(b>=a&&b-a<=30){const r=[];for(let i=a;i<=b;i++)r.push(i);return r}}return t.split(/[,;\/\s]+/).filter(Boolean)}
+function carte(p){const rem=p.ancien>p.prix?Math.round((1-p.prix/p.ancien)*100):0;const ts=listeTailles(p);return `<div class="carte"><div class="photo" onclick="detail(${p.id})" style="cursor:pointer"><img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy" onerror="${ERR}"><span class="etiquette">${esc(p.etiquette||'NOUVEAU')}</span>${rem?`<span class="remise">-${rem}%</span>`:''}</div><div class="corps"><h3 onclick="detail(${p.id})" style="cursor:pointer">${esc(p.nom)}</h3><div class="prix">${p.prix}€ ${p.ancien>p.prix?`<s>${p.ancien}€</s>`:''}</div>${ts.length?`<div class="tailles">${ts.map(t=>`<button data-t="${esc(t)}" class="${String(tailles[p.id])===String(t)?'choisi':''}" onclick="choixT(${p.id},this)">${esc(t)}</button>`).join('')}</div>`:''}<div class="cmd"><button class="det-b" onclick="detail(${p.id})">Détails</button><button class="add" onclick="ajouter(${p.id})">🛒 Ajouter</button></div></div></div>`}
+function choixT(id,el){tailles[id]=el.dataset.t;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('choisi'));el.classList.add('choisi')}
+function aff(sansFilm){const q=($('recherche').value||'').toLowerCase();const cats=['tout','chaussures','accessoires','vetements','sacs','montres','parfums','bijoux','beaute','cheveux','autre'];const fl=$('filtres'),sx=fl.scrollLeft;fl.innerHTML=cats.map(c=>`<button class="${c===cat?'actif':''}" onclick="choixCat('${c}',this)">${c==='tout'?'Tout':c}</button>`).join('');fl.scrollLeft=sx;const liste=produits.filter(p=>(cat==='tout'||p.cat===cat)&&p.nom.toLowerCase().includes(q));$('grille').innerHTML=liste.length?liste.map(carte).join(''):'<p class="petit" style="grid-column:1/-1;text-align:center;padding:20px">Aucun produit.</p>';$('grille2').innerHTML=produits.map(carte).join('');$('grilleNouveau').innerHTML=produits.filter(p=>p.etiquette==='NOUVEAU'||p.etiquette==='ÉDITION LIMITÉE').map(carte).join('');if(sansFilm===true)return;const f=produits.map(p=>`<div class="mini" onclick="detail(${p.id})"><img src="${esc(p.img)}" alt="" onerror="${ERR}"><b>${esc(p.nom)}</b><span>${p.prix}€</span></div>`).join('');$('film').innerHTML=f+f}
+function choixCat(c,el){cat=c;aff(true)}
+
+/* ===== MODALES ===== */
+function ouvrir(id){$(id).classList.add('ouvert');document.body.classList.add('fige')}
+function fermer(id){$(id).classList.remove('ouvert');if(!document.querySelector('.voile.ouvert'))document.body.classList.remove('fige')}
+function fermerTout(){document.querySelectorAll('.voile.ouvert').forEach(v=>v.classList.remove('ouvert'));document.body.classList.remove('fige')}
+document.querySelectorAll('.voile').forEach(v=>v.addEventListener('click',e=>{if(e.target===v)fermer(v.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fermerTout()});
+const XBTN=id=>`<button class="fermer" onclick="fermer('${id}')" aria-label="Fermer">✕</button>`;
+
+/* ===== DÉTAIL PRODUIT ===== */
+let det={id:0,t:'',q:1};
+function detail(id){const p=produits.find(x=>x.id===id);if(!p)return;det={id:id,t:tailles[id]?String(tailles[id]):'',q:1};dessinDetail();ouvrir('voileDetail');$('feuilleDetail').scrollTop=0}
+function dessinDetail(){const p=produits.find(x=>x.id===det.id);const rem=p.ancien>p.prix?Math.round((1-p.prix/p.ancien)*100):0;const ts=listeTailles(p);const epuise=p.qte===0;
+$('feuilleDetail').innerHTML=XBTN('voileDetail')+`<img class="det-img" src="${esc(p.img)}" alt="${esc(p.nom)}" onerror="${ERR}"><h3 class="det-nom">${esc(p.nom)}</h3><div class="prix">${p.prix}€ ${rem?`<s>${p.ancien}€</s> <small style="color:#0a1a4a">-${rem}%</small>`:''}</div>`
++(p.couleur?`<p class="det-info"><b>Couleur :</b> ${esc(p.couleur)}</p>`:'')+(p.matiere?`<p class="det-info"><b>Matière :</b> ${esc(p.matiere)}</p>`:'')+(p.desc?`<p class="det-info">${esc(p.desc)}</p>`:'')+(epuise?'<p class="det-info" style="color:#c62828"><b>Épuisé</b></p>':'')
++(ts.length?`<p class="petit" style="margin-top:8px">Choisis ta taille</p><div class="tailles">${ts.map(t=>`<button data-t="${esc(t)}" class="${String(t)===det.t?'choisi':''}" onclick="detT(this)">${esc(t)}</button>`).join('')}</div>`:'')
++`<div class="qte"><button onclick="detQ(-1)" aria-label="Moins">−</button><b id="detQ">${det.q}</b><button onclick="detQ(1)" aria-label="Plus">+</button></div><button class="btn-or" onclick="detAjout()">🛒 Ajouter au panier</button><p class="petit" style="text-align:center;margin-top:8px">Tu pourras tout vérifier dans ton panier avant d'envoyer la commande.</p>`}
+function detT(el){det.t=el.dataset.t;tailles[det.id]=det.t;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('choisi'));el.classList.add('choisi')}
+function detQ(d){det.q=Math.max(1,Math.min(20,det.q+d));$('detQ').textContent=det.q}
+function detAjout(){const p=produits.find(x=>x.id===det.id);if(listeTailles(p).length&&!det.t){toast('Choisis ta taille');return}if(ajouterAuPanier(det.id,det.t,det.q))fermer('voileDetail')}
+
+/* ===== PANIER ===== */
+function ajouter(id){const p=produits.find(x=>x.id===id);if(!p)return;const t=tailles[id]?String(tailles[id]):'';if(listeTailles(p).length&&!t){toast('Choisis ta taille');return}ajouterAuPanier(id,t,1)}
+function ajouterAuPanier(id,t,q){const p=produits.find(x=>x.id===id);if(!p)return false;if(p.qte===0){toast('Produit épuisé');return false}const l=panier.find(i=>i.id===id&&i.taille===t);if(l)l.qte=Math.min(20,l.qte+q);else panier.push({id:id,taille:t,qte:q});ecrire('almaktoum_panier',panier);majBadge();toast('Ajouté au panier 🛒');return true}
+function majBadge(){$('nbPanier').textContent=panier.reduce((s,i)=>s+i.qte,0)}
+function totalPanier(){return panier.reduce((s,i)=>{const p=produits.find(x=>x.id===i.id);return s+(p?p.prix*i.qte:0)},0)}
+function ouvrirPanier(){affPanier();ouvrir('voilePanier')}
+$('btnPanier').onclick=ouvrirPanier;
+function affPanier(){panier=panier.filter(i=>produits.some(p=>p.id===i.id));ecrire('almaktoum_panier',panier);majBadge();
+const lignes=panier.map((i,k)=>{const p=produits.find(x=>x.id===i.id);return `<div class="lig"><img src="${esc(p.img)}" alt="" onerror="${ERR}"><div class="inf"><b>${esc(p.nom)}</b><small>${i.taille?'Taille '+esc(i.taille)+' · ':''}${p.prix}€ l'unité</small><div class="qte"><button onclick="chQte(${k},-1)" aria-label="Moins">−</button><b>${i.qte}</b><button onclick="chQte(${k},1)" aria-label="Plus">+</button></div></div><div class="tot"><b>${p.prix*i.qte}€</b><br><button class="mini-btn bad" style="margin-top:6px!important" onclick="retirer(${k})">Retirer</button></div></div>`}).join('');
+$('feuillePanier').innerHTML=XBTN('voilePanier')+'<h2>Mon panier</h2>'+(panier.length?lignes+`<div class="total"><span>Total</span><span>${totalPanier()}€</span></div><p class="petit">Retrait au café, paiement en main propre. Vérifie ta commande puis choisis comment l'envoyer.</p><input id="panierNom" maxlength="40" placeholder="Ton prénom (facultatif)" value="${esc(nomPanier)}" oninput="nomPanier=this.value"><div class="canaux"><button class="c-wa" onclick="envoyer('wa')">WhatsApp</button><button class="c-ig" onclick="envoyer('insta')">Instagram</button><button class="c-sn" onclick="envoyer('snap')">Snapchat</button><button class="c-ml" onclick="envoyer('mail')">Mail</button></div><p class="petit" style="margin-top:8px">Pour Instagram et Snapchat, ta commande est copiée : colle-la dans la discussion.</p><button class="btn-bleu" style="background:#c62828" onclick="viderPanier()">Vider le panier</button>`:'<p class="petit" style="padding:18px 0">Ton panier est vide. Touche un produit pour l\'ajouter.</p><button class="btn-bleu" onclick="fermer(\'voilePanier\')">Continuer mes achats</button>')}
+function chQte(k,d){panier[k].qte=Math.max(1,Math.min(20,panier[k].qte+d));affPanier()}
+function retirer(k){panier.splice(k,1);affPanier()}
+function viderPanier(){if(confirm('Vider le panier ?')){panier=[];affPanier()}}
+function msgPanier(){const l=['Bonjour'+(nomPanier.trim()?', c\'est '+nomPanier.trim():'')+', je souhaite commander :'];panier.forEach(i=>{const p=produits.find(x=>x.id===i.id);if(p)l.push('• '+i.qte+' x '+p.nom+(i.taille?' (taille '+i.taille+')':'')+' - '+(p.prix*i.qte)+'€')});l.push('Total : '+totalPanier()+'€');l.push('Retrait au café, paiement en main propre.');return l.join('\n')}
+function copier(t){const vieux=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(vieux);else vieux()}catch(e){vieux()}}
+function envoyer(canal){if(!panier.length){toast('Panier vide');return}const msg=msgPanier();const d={txt:msg.replace(/\n/g,' | '),date:new Date().toLocaleString('fr-FR')};demandes.unshift(d);sauv();pousser('demandes',d);
+if(canal==='wa')window.open('https://wa.me/'+coord.whatsapp+'?text='+encodeURIComponent(msg),'_blank');
+else if(canal==='mail')window.location.href='mailto:'+coord.mail+'?subject='+encodeURIComponent('Commande Almaktoum')+'&body='+encodeURIComponent(msg);
+else{copier(msg);toast('Commande copiée : colle-la dans la discussion');window.open(canal==='insta'?'https://ig.me/m/'+coord.insta.replace('@',''):'https://snapchat.com/add/'+coord.snap,'_blank')}}
+
+/* ===== CONTACT (les coordonnées ne sont plus affichées aux visiteurs) ===== */
 function affApps(){
-const h=`<div class="apps"><button class="app wa" onclick="ouvrirWA()"><span class="icone-app"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.12.56 4.1 1.54 5.82L2 22l4.34-1.5A9.9 9.9 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.1c-.22.62-1.28 1.18-1.78 1.25-.48.07-1.08.1-1.74-.11-.4-.13-.92-.3-1.58-.59-2.76-1.2-4.56-3.99-4.7-4.17-.14-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.01.96-2.29.25-.28.55-.35.73-.35.18 0 .37 0 .53.01.17.01.4-.06.62.48.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.18-.14.3-.28.46-.14.16-.3.36-.42.48-.14.12-.29.25-.12.49.17.24.74 1.22 1.6 1.98 1.1.98 2.03 1.29 2.3 1.43.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.33.07.12.07.68-.15 1.3z"/></svg></span><b>WhatsApp</b><small>${esc(coord.whatsapp)}</small></button><button class="app insta" onclick="ouvrirInsta()"><span class="icone-app"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></span><b>Instagram</b><small>${esc(coord.insta)}</small></button><button class="app snap" onclick="ouvrirSnap()"><span class="icone-app">👻</span><b>Snapchat</b><small>${esc(coord.snap)}</small></button><button class="app gmail" onclick="ouvrirMail()"><span class="icone-app"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path fill="#fff" d="M20 6L12 13 4 6z" opacity=".9"/></svg></span><b>Gmail</b><small>${esc(coord.mail)}</small></button></div>`;
+const h=`<div class="apps"><button class="app wa" onclick="ouvrirWA()"><span class="icone-app"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.12.56 4.1 1.54 5.82L2 22l4.34-1.5A9.9 9.9 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.1c-.22.62-1.28 1.18-1.78 1.25-.48.07-1.08.1-1.74-.11-.4-.13-.92-.3-1.58-.59-2.76-1.2-4.56-3.99-4.7-4.17-.14-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.01.96-2.29.25-.28.55-.35.73-.35.18 0 .37 0 .53.01.17.01.4-.06.62.48.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.18-.14.3-.28.46-.14.16-.3.36-.42.48-.14.12-.29.25-.12.49.17.24.74 1.22 1.6 1.98 1.1.98 2.03 1.29 2.3 1.43.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.33.07.12.07.68-.15 1.3z"/></svg></span><b>WhatsApp</b></button><button class="app insta" onclick="ouvrirInsta()"><span class="icone-app"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></span><b>Instagram</b></button><button class="app snap" onclick="ouvrirSnap()"><span class="icone-app">👻</span><b>Snapchat</b></button><button class="app gmail" onclick="ouvrirMail()"><span class="icone-app"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path fill="#fff" d="M20 6L12 13 4 6z" opacity=".9"/></svg></span><b>Mail</b></button></div>`;
 $('apps1').innerHTML=h;$('apps2').innerHTML=h;$('affAdresse').textContent=coord.adresse;
 }
 function ouvrirWA(){window.open('https://wa.me/'+coord.whatsapp+'?text='+encodeURIComponent('Bonjour'),'_blank')}
@@ -299,22 +389,27 @@ function ouvrirMail(){window.location.href='mailto:'+coord.mail}
 $('btnMaps').onclick=()=>window.open('https://www.google.com/maps/search/'+encodeURIComponent(coord.adresse),'_blank');
 $('btnMsg').onclick=()=>{const n=$('nomClient').value,m=$('messageClient').value;window.open('https://wa.me/'+coord.whatsapp+'?text='+encodeURIComponent('Message de '+n+' : '+m),'_blank')};
 $('btnSession').onclick=()=>{const n=$('nomSession').value,d=$('dateSession').value,t=$('typeSession').value,m=$('msgSession').value;window.open('https://wa.me/'+coord.whatsapp+'?text='+encodeURIComponent('Rendez-vous : '+n+' Date '+d+' Type '+t+' Message '+m),'_blank')};
-$('btnRech').onclick=()=>aff();$('recherche').oninput=()=>aff();
+$('btnRech').onclick=()=>aff(true);$('recherche').oninput=()=>aff(true);
+
+/* ===== AVIS ===== */
 function affAvis(){$('listeAvis').innerHTML=avis.length?avis.map(a=>`<div class="avis-carte"><b>${esc(a.nom)}</b> - ${'⭐'.repeat(a.note)}<p>${esc(a.texte)}</p></div>`).join(''):'<p class="petit">Aucun avis.</p>';const el=$('listeAvisAdmin');if(el)el.innerHTML=avis.length?avis.map((a,i)=>`<div class="avis-carte"><b>${esc(a.nom)}</b> - ${'⭐'.repeat(a.note)}<p>${esc(a.texte)}</p><button class="supprimer" onclick="supAvis(${i})">Supprimer</button></div>`).join(''):'<p class="petit">Aucun avis.</p>'}
 function supAvis(i){if(confirm('Supprimer ?')){avis.splice(i,1);sauv();affAvis()}}
-$('btnAvis').onclick=()=>{const nom=$('nomAvis').value||'Cliente';const note=parseInt($('noteAvis').value);const texte=$('texteAvis').value;if(!texte){alert('Écris ton avis');return}avis.unshift({nom,note,texte});sauv();affAvis();toast('Merci !')};
+$('btnAvis').onclick=()=>{const nom=$('nomAvis').value||'Cliente';const note=Math.min(5,Math.max(1,parseInt($('noteAvis').value)||5));const texte=$('texteAvis').value.trim();if(!texte){alert('Écris ton avis');return}const a={nom,note,texte};avis.unshift(a);sauv();pousser('avis',a);affAvis();$('texteAvis').value='';toast('Merci !')};
+
+/* ===== GESTIONNAIRE ===== */
 function affStats(){$('stats').innerHTML=`<div class="stat"><b>${produits.length}</b><span>Produits</span></div><div class="stat"><b>${avis.length}</b><span>Avis</span></div><div class="stat"><b>${demandes.length}</b><span>Demandes</span></div>`;$('demandes').innerHTML=demandes.length?demandes.slice(0,10).map(d=>`<div style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px">${esc(d.txt)}<small style="display:block;color:#888">${esc(d.date)}</small></div>`).join(''):'<p class="petit">Aucune demande.</p>'}
 $('btnVider').onclick=()=>{if(confirm('Vider ?')){demandes=[];sauv();affStats()}};
 document.querySelectorAll('#onglets button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#onglets button').forEach(x=>x.classList.remove('actif'));b.classList.add('actif');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('afficher'));$('sec-'+b.dataset.sec).classList.add('afficher')});
-function affAdmin(){$('listeAdmin').innerHTML=produits.map(p=>`<div class="prow"><img src="${esc(p.img)}" onerror="this.src='log.jpg'"><div class="pn">${esc(p.nom)}<small>${p.prix}€ - ${esc(p.cat)}</small></div><div class="pm"><button class="mini-btn bad" onclick="supProd(${p.id})">Supprimer</button></div></div>`).join('')||'<p class="petit">Aucun produit.</p>'}
-function supProd(id){if(confirm('Supprimer ?')){produits=produits.filter(p=>p.id!==id);sauv();aff();affAdmin();affStats()}}
-document.querySelectorAll('.fichier').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{photo=e.target.result;const im=$('apercuPhoto');im.src=photo;im.style.display='block'};r.readAsDataURL(f)});
-$('btnAjout').onclick=()=>{const nom=$('nouveauNom').value,marque=$('nouvelleMarque').value,prix=parseInt($('nouveauPrix').value),ancien=parseInt($('ancienPrix').value)||prix;if(!nom||!prix){alert('Mets le nom et le prix');return}if(!photo){alert('Choisis la photo');return}produits.unshift({id:Date.now(),nom:nom+(marque?' - '+marque:''),cat:$('nouvelleCat').value,img:photo,prix:prix,ancien:ancien,etiquette:$('nouvelleEtiquette').value,couleur:$('nouvelleCouleur').value,taille:$('nouvelleTaille').value});sauv();$('nouveauNom').value='';$('nouvelleMarque').value='';$('nouveauPrix').value='';$('ancienPrix').value='';$('nouvelleCouleur').value='';$('nouvelleTaille').value='';$('nouvelleDesc').value='';$('apercuPhoto').style.display='none';photo='';aff();affAdmin();affStats();toast('Produit ajouté')};
-$('btnCoord').onclick=()=>{coord={nom:$('modNom').value||coord.nom,adresse:$('modAdresse').value||coord.adresse,whatsapp:$('modWhatsApp').value||coord.whatsapp,insta:$('modInsta').value||coord.insta,snap:$('modSnap').value||coord.snap,mail:$('modMail').value||coord.mail};sauv();affApps();toast('Coordonnées enregistrées');$('modNom').value=coord.nom;$('modAdresse').value=coord.adresse;$('modWhatsApp').value=coord.whatsapp;$('modInsta').value=coord.insta;$('modSnap').value=coord.snap;$('modMail').value=coord.mail};
+function affAdmin(){$('listeAdmin').innerHTML=produits.map(p=>`<div class="prow"><img src="${esc(p.img)}" alt="" onerror="${ERR}"><div class="pn">${esc(p.nom)}<small>${p.prix}€ - ${esc(p.cat)}</small></div><div class="pm"><button class="mini-btn bad" onclick="supProd(${p.id})">Supprimer</button></div></div>`).join('')||'<p class="petit">Aucun produit.</p>'}
+function supProd(id){if(confirm('Supprimer ?')){produits=produits.filter(p=>p.id!==id);sauv();aff();affAdmin();affStats();affPanier()}}
+/* photo réduite avant stockage : évite de dépasser la limite de taille de Firebase */
+function reduire(f,cb){const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const M=700,s=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.onerror=()=>cb(e.target.result);im.src=e.target.result};r.readAsDataURL(f)}
+document.querySelectorAll('.fichier').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;reduire(f,d=>{photo=d;const im=$('apercuPhoto');im.src=photo;im.style.display='block'})});
+$('btnAjout').onclick=()=>{const nom=$('nouveauNom').value,marque=$('nouvelleMarque').value,prix=parseInt($('nouveauPrix').value),ancien=parseInt($('ancienPrix').value)||prix;if(!nom||!prix){alert('Mets le nom et le prix');return}if(!photo){alert('Choisis la photo');return}const q=$('nouvelleQte').value;produits.unshift({id:Date.now(),nom:nom+(marque?' - '+marque:''),cat:$('nouvelleCat').value,img:photo,prix:prix,ancien:ancien,etiquette:$('nouvelleEtiquette').value,couleur:$('nouvelleCouleur').value,taille:$('nouvelleTaille').value,matiere:$('nouvelleMatiere').value,desc:$('nouvelleDesc').value,qte:q===''?undefined:parseInt(q)});sauv();$('nouveauNom').value='';$('nouvelleMarque').value='';$('nouveauPrix').value='';$('ancienPrix').value='';$('nouvelleCouleur').value='';$('nouvelleTaille').value='';$('nouvelleMatiere').value='';$('nouvelleQte').value='';$('nouvelleDesc').value='';$('apercuPhoto').style.display='none';photo='';document.querySelectorAll('.fichier').forEach(i=>i.value='');aff();affAdmin();affStats();toast('Produit ajouté')};
+$('btnCoord').onclick=()=>{coord={nom:$('modNom').value||coord.nom,adresse:$('modAdresse').value||coord.adresse,whatsapp:$('modWhatsApp').value||coord.whatsapp,insta:$('modInsta').value||coord.insta,snap:$('modSnap').value||coord.snap,mail:$('modMail').value||coord.mail};sauv();affApps();toast('Coordonnées enregistrées');remplirReglages()};
 $('retourHaut').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 window.addEventListener('scroll',()=>{$('retourHaut').style.display=window.scrollY>400?'block':'none'});
-$('modNom').value=coord.nom;$('modAdresse').value=coord.adresse;$('modWhatsApp').value=coord.whatsapp;$('modInsta').value=coord.insta;$('modSnap').value=coord.snap;$('modMail').value=coord.mail;
-majConnInfo();aff();affApps();affAvis();affStats();chargerFirebase();
+majBadge();majConnInfo();aff();affApps();affAvis();affStats();chargerFirebase();
 </script>
 </body>
 </html>
